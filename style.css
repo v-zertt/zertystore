@@ -1,0 +1,355 @@
+/* ZERTY PREMIUM SYSTEM 
+   STYLE: NEW YORKER / MINIMAL TECH
+   ROUNDING: 0px (STRICT)
+*/
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-bg: #f2f2f2;
+    --gray-border: #e5e5e5;
+    --red-sale: #cc0000;
+    --transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    --h-header: 65px;
+}
+
+/* BASE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 0 !important; /* ПОВНЕ СКАСУВАННЯ ЗАОКРУГЛЕНЬ */
+}
+
+body {
+    background-color: var(--white);
+    color: var(--black);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    overflow-x: hidden;
+    line-height: 1.2;
+}
+
+/* ULTRA LOADER */
+.ultra-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s var(--transition);
+}
+
+.loader-text {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 15px;
+    animation: loaderPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(0.98); }
+}
+
+/* HEADER NAVIGATION */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--h-header);
+    background: var(--white);
+    border-bottom: 1px solid var(--black);
+    z-index: 1000;
+    transition: transform 0.4s var(--transition);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+/* ЗАБРАНО ФОН З КНОПОК У ХЕДЕРІ ТА МЕНЮ */
+.burger-menu-btn, .close-btn, .icon-btn, .layout-toggle button:not(.active) {
+    background: none !important;
+    border: none !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GRID CONTROL BUTTONS */
+.layout-toggle {
+    display: flex;
+    border: 1px solid var(--black);
+}
+
+.grid-btn {
+    background: var(--white);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.grid-btn.active {
+    background: var(--black);
+}
+
+.grid-btn.active svg {
+    stroke: var(--white);
+}
+
+/* MAIN PRODUCT GRID */
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
+    margin-top: var(--h-header);
+    width: 100%;
+}
+
+.product-card {
+    position: relative;
+    border-right: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 30px 15px;
+    background: var(--white);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardFadeIn 0.8s var(--transition) forwards;
+    /* ФЛЕКС ДЛЯ ВИРІВНЮВАННЯ */
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* IMAGE CONTAINER */
+.product-image-container {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: var(--gray-bg);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s var(--transition);
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* PRODUCT INFO */
+.product-info {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    color: #333;
+    /* ВИРІВНЮВАННЯ ЦІНИ ТА КНОПКИ: 
+       резервуємо місце під назву (2 рядки) */
+    min-height: 32px; 
+}
+
+.price {
+    font-size: 15px;
+    font-weight: 900;
+    margin-top: auto; /* Штовхає ціну вниз до кнопки */
+    padding-top: 10px;
+}
+
+.sale-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--red-sale);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 5px 10px;
+    z-index: 10;
+}
+
+/* ACTION BUTTONS */
+.add-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 18px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.add-btn:active {
+    opacity: 0.7;
+}
+
+/* DRAWERS (MENU & CART) */
+.drawer {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    z-index: 5000;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+}
+
+.side-left { transform: translateX(-100%); }
+.side-right { transform: translateX(100%); }
+.drawer.active { transform: translateX(0); }
+
+.drawer-inner {
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* MENU LINKS */
+.nav-main-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.nav-main-links a {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.nav-sub-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-sub-links a {
+    font-size: 14px;
+    color: #777;
+    text-decoration: none;
+    text-transform: none;
+}
+
+/* SOCIALS */
+.social-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 20px;
+    padding-top: 40px;
+}
+
+.social-link svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--black);
+}
+
+/* FLOATING BAG BUTTON (CIRCLE EXCEPTION) */
+.bag-trigger {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: var(--black);
+    border-radius: 50% !important; /* Єдине коло в дизайні */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 2000;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--black);
+    color: var(--white);
+    font-size: 10px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--white);
+    border-radius: 50% !important;
+}
+
+/* OVERLAY MASK */
+.overlay-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 4000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.overlay-mask.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .brand-name { font-size: 20px; }
+    .product-card { padding: 20px 10px; }
+    .nav-main-links a { font-size: 22px; }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERTY / ПОРІВНЯННЯ</title>
+    <style>
+        :root { --black: #000; --white: #fff; --gray: #f2f2f2; --border: #e5e5e5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; font-family: sans-serif; text-transform: uppercase; }
+        body { background: var(--white); color: var(--black); padding-top: 70px; }
+
+        /* HEADER */
+        .app-header { position: fixed; top: 0; width: 100%; height: 65px; background: var(--white); border-bottom: 1px solid var(--black); z-index: 1000; display: flex; align-items: center; padding: 0 20px; justify-content: space-between; }
+        .brand-name { font-weight: 900; font-size: 20px; }
+
+        /* SELECTION AREA */
+        .selector-area { padding: 20px; border-bottom: 1px solid var(--black); display: flex; gap: 10px; flex-wrap: wrap; }
+        select { padding: 12px; border: 1px solid var(--black); background: var(--white); font-weight: 900; flex: 1; min-width: 140px; }
+
+        /* COMPARE TABLE */
+        .compare-table { width: 100%; display: flex; flex-direction: column; }
+        .row { display: flex; border-bottom: 1px solid var(--border); }
+        .cell { flex: 1; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .cell:first-child { border-right: 1px solid var(--border); }
+
+        .image-box { width: 100px; height: 100px; background: var(--gray); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+        .image-box img { max-width: 80%; }
+
+        .label-row {
+border: 1px solid var(--black);
+ color: var(--black); font-size: 10px; font-weight: 900; letter-spacing: 2px; padding: 8px; text-align: center; }
+        
+        .name-text { font-weight: 900; font-size: 14px; }
+        .val-text { font-size: 13px; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" style="color:black"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <div class="brand-name">ZERTY / COMPARE</div>
+    <div style="width:24px"></div>
+</header>
+
+<div class="selector-area">
+    <select id="typeSelect" onchange="updateOptions()">
+        <option value="laptop">НОУТБУКИ</option>
+        <option value="phone">СМАРТФОНИ</option>
+        <option value="watch">ГОДИННИКИ</option>
+    </select>
+    <select id="item1" onchange="compare()"></select>
+    <select id="item2" onchange="compare()"></select>
+</div>
+
+<div id="compareResult" class="compare-table">
+    </div>
+
+<script src="state.js"></script>
+<script>
+    function updateOptions() {
+        const type = document.getElementById('typeSelect').value;
+        const filtered = INVENTORY.filter(i => i.type === type);
+        const s1 = document.getElementById('item1');
+        const s2 = document.getElementById('item2');
+        
+        const options = filtered.map(i => `<option value="${i.id}">${i.name}</option>`).join('');
+        s1.innerHTML = options;
+        s2.innerHTML = options;
+        if(s2.options[1]) s2.selectedIndex = 1;
+        compare();
+    }
+
+    function compare() {
+        const id1 = document.getElementById('item1').value;
+        const id2 = document.getElementById('item2').value;
+        const p1 = INVENTORY.find(i => i.id == id1);
+        const p2 = INVENTORY.find(i => i.id == id2);
+        const res = document.getElementById('compareResult');
+
+        res.innerHTML = `
+            <div class="row">
+                <div class="cell"><div class="image-box"><img src="${p1.img}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22black%22 stroke-opacity=%220.1%22/></svg>'"></div><div class="name-text">${p1.name}</div></div>
+                <div class="cell"><div class="image-box"><img src="${p2.img}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22black%22 stroke-opacity=%220.1%22/></svg>'"></div><div class="name-text">${p2.name}</div></div>
+            </div>
+            
+            <div class="label-row">ЦІНА</div>
+            <div class="row">
+                <div class="cell class="val-text">${formatPrice(p1.price)}</div>
+                <div class="cell class="val-text">${formatPrice(p2.price)}</div>
+            </div>
+
+            <div class="label-row">ПРОЦЕСОР</div>
+            <div class="row">
+                <div class="cell class="val-text">${p1.cpu}</div>
+                <div class="cell class="val-text">${p2.cpu}</div>
+            </div>
+
+            <div class="label-row">ДИСПЛЕЙ</div>
+            <div class="row">
+                <div class="cell class="val-text">${p1.screen}</div>
+                <div class="cell class="val-text">${p2.screen}</div>
+            </div>
+
+            <div class="label-row">АКУМУЛЯТОР</div>
+            <div class="row">
+                <div class="cell class="val-text">${p1.battery}</div>
+                <div class="cell class="val-text">${p2.battery}</div>
+            </div>
+        `;
+    }
+
+    window.onload = updateOptions;
+</script>
+</body>
+</html>
